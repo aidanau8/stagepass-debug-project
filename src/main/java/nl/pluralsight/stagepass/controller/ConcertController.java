@@ -34,10 +34,12 @@ public class ConcertController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // BUG-01: Return 201 Created after successful creation
     @PostMapping
     public ResponseEntity<Concert> createConcert(@RequestBody Concert concert) {
         Concert created = concertService.createConcert(concert);
-        return ResponseEntity.ok(created);
+        //return ResponseEntity.ok(created);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PutMapping("/{id}")

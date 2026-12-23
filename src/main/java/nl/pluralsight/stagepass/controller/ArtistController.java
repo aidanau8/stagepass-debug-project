@@ -30,10 +30,12 @@ public class ArtistController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // BUG-01: Return 201 Created after successful creation
     @PostMapping
     public ResponseEntity<Artist> createArtist(@RequestBody Artist artist) {
         Artist created = artistService.createArtist(artist);
-        return ResponseEntity.ok(created);
+        //return ResponseEntity.ok(created);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PutMapping("/{id}")

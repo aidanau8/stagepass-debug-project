@@ -30,10 +30,12 @@ public class VenueController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // BUG-01: Return 201 Created after successful creation
     @PostMapping
     public ResponseEntity<Venue> createVenue(@RequestBody Venue venue) {
         Venue created = venueService.createVenue(venue);
-        return ResponseEntity.ok(created);
+        //return ResponseEntity.ok(created);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PutMapping("/{id}")
