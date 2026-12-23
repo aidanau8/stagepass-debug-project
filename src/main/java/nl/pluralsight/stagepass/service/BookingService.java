@@ -32,9 +32,13 @@ public class BookingService {
         return bookingRepository.findById(id);
     }
 
+
+        // BUG-05: Filter bookings by concert ID
     public List<Booking> getBookingsByConcert(Long concertId) {
-        return bookingRepository.findAll();
-    }
+            return bookingRepository.findByConcertId(concertId);
+        }
+        // return bookingRepository.findAll();  BUG_05
+
 
     @Transactional
     public Booking createBooking(Booking booking) {
